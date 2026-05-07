@@ -1,0 +1,25 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+
+## Rider / VS
+.idea/
+*.DotSettings.user
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+
+## Build outputs
+publish/
+*.intunewin
+RunAsAuthSetup.exe
+
+## Sensitive
+settings.json
+config.json

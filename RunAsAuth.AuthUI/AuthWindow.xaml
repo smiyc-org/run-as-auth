@@ -1,0 +1,61 @@
+<Window x:Class="RunAsAuth.AuthUI.AuthWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Identity Verification Required"
+        Width="480" Height="300"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        ShowInTaskbar="True">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- App icon + name -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,12">
+            <Image x:Name="AppIcon" Width="32" Height="32" Margin="0,0,10,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AppNameLabel"
+                       FontSize="18" FontWeight="SemiBold"
+                       VerticalAlignment="Center"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Prompt message -->
+        <TextBlock Grid.Row="1"
+                   Text="Verify your identity to open this application."
+                   FontSize="13"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,8"/>
+
+        <!-- Status / error message -->
+        <TextBlock x:Name="StatusLabel"
+                   Grid.Row="2"
+                   FontSize="12"
+                   Foreground="#CC0000"
+                   TextWrapping="Wrap"
+                   VerticalAlignment="Center"/>
+
+        <!-- Countdown -->
+        <TextBlock x:Name="CountdownLabel"
+                   Grid.Row="3"
+                   FontSize="11"
+                   Foreground="#666666"
+                   Margin="0,4,0,8"
+                   HorizontalAlignment="Right"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CancelButton" Content="Cancel" Width="90"
+                    Margin="0,0,10,0" Click="CancelButton_Click"/>
+            <Button x:Name="AuthButton" Content="Sign In with Microsoft"
+                    Background="#0078D4" Foreground="White"
+                    BorderBrush="#0078D4"
+                    Click="AuthButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
